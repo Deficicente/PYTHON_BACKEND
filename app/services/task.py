@@ -1,12 +1,15 @@
 from sqlalchemy.orm import Session
+
 from app.repositories.task import TaskRepository
-from app.schemas.task import TaskSchema, TaskCreateSchema, TaskUpdateSchema
+from app.schemas.task import TaskCreateSchema, TaskSchema, TaskUpdateSchema
+
 
 class TaskNotFound(Exception):
     """Задача не напйдена!"""
 
+
 class TaskServices:
-    def __init__(self, db:Session) -> None:
+    def __init__(self, db: Session) -> None:
         self.db = db
         self.task_repository = TaskRepository(db)
 
@@ -40,6 +43,3 @@ class TaskServices:
             raise TaskNotFound(f"Задача с id {task_id} не найдена!")
         self.task_repository.delete(task_for_delete)
         self.db.commit()
-
-
-

@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.models.tasks import TaskORM
 
+from app.models.tasks import TaskORM
 
 
 class TaskRepository:
@@ -9,12 +9,12 @@ class TaskRepository:
         self.db = db
 
     def get_all(self) -> list[TaskORM]:
-        return self.db.scalars(select(TaskORM)).all()
+        return list(self.db.scalars(select(TaskORM)).all())
 
-    def get_by_id(self, task_id: str) -> TaskORM:
+    def get_by_id(self, task_id: str) -> TaskORM | None:
         return self.db.get(TaskORM, task_id)
 
-    def create(self, title:str) -> TaskORM:
+    def create(self, title: str) -> TaskORM:
         new_task = TaskORM(title=title, completed=False)
         self.db.add(new_task)
         return new_task
